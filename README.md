@@ -14,6 +14,12 @@ event:
 
 ![The same app mid-answer, text still arriving, cursor blinking at the end](docs/answer-streaming.png)
 
+Light and dark are both first-class. The theme follows the operating system
+unless you pick one, and it is applied before the first paint rather than after
+hydration, so there is no flash of the wrong palette:
+
+![The opening screen in the light theme](docs/start-light.png)
+
 ---
 
 ## The two things it guarantees
@@ -158,6 +164,14 @@ and document list directly and passes them down, instead of the client fetching
 them from a `useEffect` on mount. No flash of an empty document list, no second
 round trip — and no `setState` inside an effect, which React's
 `react-hooks/set-state-in-effect` rule exists to discourage.
+
+**The theme is decided before the first paint.** A tiny synchronous script in
+the document head reads the stored choice, falls back to the system setting, and
+writes `data-theme` on `<html>` — so the correct palette is already in place
+when the page appears. Doing it in a React effect instead would paint light,
+then repaint dark, every single load. The switch itself holds no React state:
+which icon shows is decided in CSS from that attribute, so the server and the
+browser render identical markup and there is nothing to hydrate.
 
 **Word files cite headings, not pages.** A `.docx` has no pages until something
 renders it, so "page 4" would be an invention. Headings are what the format
