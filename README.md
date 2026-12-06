@@ -212,3 +212,7 @@ file looks different from a hung one.
 
 Stack: Next.js 16, React 19, TypeScript, Tailwind 4. `npm run build`,
 `npm run lint` and `npm test` are all clean.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Read it, run it, reuse it.
