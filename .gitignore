@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+
+# Local environment — never commit real keys
+.env*.local
+.env
+
+# Uploaded documents and the index built from them.
+# These are the user's files: they stay on the machine that ran the app.
+/data/
+
+*.tsbuildinfo
+.DS_Store
+
+# Pre-production design sketch, kept locally. The README screenshots show
+# the real thing.
+/mockup/
