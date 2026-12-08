@@ -1,5 +1,7 @@
 # DocsChat — ask your own documents
 
+[![tests](https://github.com/MariaGambino0/docs-chat-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/MariaGambino0/docs-chat-demo/actions/workflows/tests.yml)
+
 Upload PDFs, Word files or text files, ask questions in plain language, and get
 answers that **quote the exact passage they came from** — or say, plainly, that
 the answer is not in your documents.
